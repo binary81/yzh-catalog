@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Yuzu House - Product Catalog</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #16528f; /* โทนน้ำเงินเข้มกลืนกับขอบแคตตาล็อก */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    .catalog-container {
+      width: 100%;
+      max-width: 1000px; /* บนคอมไม่ขยายใหญ่จนล้นสายตา แต่บนมือถือเต็มความกว้าง 100% */
+      display: flex;
+      justify-content: center;
+    }
+
+    .catalog-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    /* โหมดกดขยายเต็มจอสำหรับคนเปิดบนคอมพิวเตอร์ */
+    body.zoomed .catalog-container {
+      max-width: none;
+      width: 100%;
+    }
+
+    body.zoomed .catalog-img {
+      width: auto;
+      max-width: none;
+      cursor: zoom-out;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="catalog-container">
+    <img 
+      src="Product-Catalog-scaled%20copy.jpg" 
+      alt="Yuzu House Product Catalog" 
+      class="catalog-img"
+      id="catalogImage"
+    >
+  </main>
+
+  <script>
+    const img = document.getElementById('catalogImage');
+    img.addEventListener('click', () => {
+      document.body.classList.toggle('zoomed');
+    });
+  </script>
+
+</body>
+</html>
